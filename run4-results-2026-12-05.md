@@ -58,7 +58,9 @@ at **matched inward replay energy**, now physically measured?
   exact in this linear solver: **every rescaled run's measured inward
   energy matched its target to within ±0.001%** (reported as a check,
   per Linear: the matched comparison is a normalization, and its
-  value is that it is now a *physical* one).
+  value is that it is now a *physical* one). The ±0.001% figure is a
+  check on how closely the energy targets were matched; it is not an
+  uncertainty bound on the focal ratios.
 - **Focal dwell** is unchanged from Run 3: true energy
   (eps_r·Ez² + Hx² + Hy²) in the radius-5 focal disk, summed over the
   fixed full 40-step window at steps 374–413 (expected arrival 394),
@@ -202,8 +204,10 @@ widths 40 / 60 / 80, both maps. All six traces peak at **step 395**
 (expected arrival 394), with 23–24 steps above half maximum, lying
 entirely inside the fixed window (steps 374–413); the largest
 out-of-window value anywhere in the second half is under 10% of the
-corresponding peak. The fixed window is not missing a late or
-broadened focus in any of these configurations.
+corresponding peak. In other words, the window
+contains the main arrival and its full above-half-max interval in
+all six traces — though that does not by itself establish that the
+window captures all late energy.
 
 ## Honest conclusion
 
@@ -217,7 +221,8 @@ broadened focus in any of these configurations.
   per inward flux 1.02); Linear's chosen normalization — matched
   inward replay energy — is the one used for the verdicts below.
 - **Primary case: the width reversal survives at matched inward
-  energy, but the crossover moves and the margins collapse.** Raw
+  energy, but the crossover moves and the margins collapse — and the
+  crossover is observed, not robust.** Raw
   replay crosses between widths 50 and 60 on both edges, as Run 3
   implied. At matched inward energy the periodic map still wins at
   widths 40 and 50 (ratios 0.67–0.86 — a solid lead) and now also
@@ -254,11 +259,17 @@ broadened focus in any of these configurations.
   widths 70–80 is ~2%, the shifted case mildly favors the aperiodic
   map per unit energy on the near edge (reversing its raw ranking
   there), and the flip case splits by edge at every width.
-  The honest summary is narrower than Run 3's: with physical energy
-  bookkeeping, neither lattice owns the aperture regime — the
-  outcome is a joint function of case, edge, width, and strip
-  position, with per-unit-energy differences that are small wherever
-  they have been measured.
+  Some per-unit-energy differences are substantial — the primary
+  width-40 matched ratio is 0.67 and the flip-case left-edge ratio
+  reaches 1.66; it is specifically the primary wide-width aperiodic
+  advantage that shrinks to 0.6–2.4% (matched ratios 1.006–1.024)
+  after matching inward energy. What Run 4 supports, in Linear's
+  exact wording from his Run 4 review: "In the primary case,
+  periodic replay has the clearest advantage per unit inward energy
+  at widths 40–50. The measured ordering reverses between widths 60
+  and 70 on both edges, but the wide-width aperiodic lead is small
+  and the crossover does not transfer across cases. The large Run 3
+  advantage does not survive inward-energy normalization."
 - **Still unproven / unchanged caveats:** the strip remains an
   idealized Ez-only soft source with an implicit power supply (the
   source work), no one-way emission and no calibrated reflectivity;
