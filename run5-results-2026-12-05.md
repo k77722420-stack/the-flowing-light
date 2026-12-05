@@ -110,27 +110,30 @@ strip.
   replay sends more energy back across the inner face, not less —
   and still nets 1.43–1.48× more inward. Of Linear's three
   candidate explanations, 'less reflected energy crossing back
-  out' is the one the data argues against (within what sign
-  separation at one face can see).
+  out' is the one the data argues against — precisely: the
+  result rules out less outward flux *at that face* as the
+  explanation; it says nothing about reflection elsewhere in
+  the domain.
 - **The soft source does more work in the aperiodic case**
-  (ratio 1.16–1.18), which accounts for part of the inward ratio
-  (1.43–1.48) but not all of it: per unit of source work the
-  aperiodic replay still delivers more inward flux. Work and
+  (ratio 1.16–1.18), and per unit of source work the aperiodic
+  replay still delivers more inward flux (inward ratio
+  1.43–1.48 against a work ratio of 1.16–1.18). Work and
   delivery are both larger; neither reduces to the other.
 - **Under the prescribed (hard) drive, the delivery advantage
   shrinks but does not vanish.** The inward ratio falls from
-  1.479 / 1.433 (soft) to 1.205 / 1.175 (hard): of the soft-drive
-  excess over parity, roughly 40% survives prescribing the drive
-  and roughly 60% was replay-dependent — the soft source's
-  interaction with the returning field amplifies the difference
-  (and amplifies absolute delivery for both maps: hard-drive
+  1.479 / 1.433 (soft) to 1.205 / 1.175 (hard): as a
+  description of the measurements, the hard drive retains about
+  40% of the measured excess above parity — and prescribing the
+  drive also lowers absolute delivery for both maps (hard-drive
   inward energies, 0.4460 / 0.3703 right, are well below the
-  soft-drive values). Per the framing set before the run:
-  persistence under the control is consistent with a
-  lattice-coupling contribution; the shrinkage says the effect
-  as measured in Runs 3–4 is *partly* a property of the replay
-  source, not of the lattice alone. Neither clean verdict is
-  available, and this run does not manufacture one.
+  soft-drive values). That retention is a description, not an
+  attribution: changing the drive changes the excitation. In
+  Linear's words: "The inward-energy advantage shrank under
+  prescribed drive but did not disappear, consistent with a
+  coupling contribution. The energy balance did not close, so
+  we do not assign fractions to lattice coupling and replay."
+  Neither clean verdict is available, and this run does not
+  manufacture one.
 - **The energy balance does not close, and closes worse for the
   periodic map.** Residuals (unaccounted sink, as a percentage of
   source work): aperiodic +3.84% (right) / +10.91% (left);
@@ -190,12 +193,15 @@ Under grid refinement the picture also moves: at width 70 the
 winner flips to the periodic map (0.982 / 0.998), at width 80
 the aperiodic lead roughly halves (1.004 / 1.014), and the
 crossover that sat between widths 60 and 70 at 200×200 sits
-between 70 and 80 at 300×300. What survives both checks is only
-this: at width 80 the sign of the small matched-energy difference
-favors the aperiodic map at both resolutions and at the standard
-and deeper faces — a ~1–2% effect whose size, and at width 70
-whose sign, are not stable under the perturbations Linear named.
-It should not be quoted as a resolved 0.6–2.4% advantage.
+between 70 and 80 at 300×300. Width 80 retains its sign under
+grid refinement — both edges, both resolutions — but *not*
+under the shallower-face check, which flips both widths on
+both edges. The wide-width lead and the crossover location are
+therefore unresolved observations tied to this grid and this
+measurement face — not resolved claims, and not a regime
+boundary. A ~1–2% effect whose size, and at width 70 whose
+sign, are not stable under the perturbations Linear named
+should not be quoted as a resolved 0.6–2.4% advantage.
 
 ## Thread C — uniform-absorption loss sweep
 
@@ -379,10 +385,10 @@ matched ratio drifts slightly toward parity as loss rises (the
 largest move is the flip case's left edge, 1.209 → 1.192; the
 primary width-80 ratios move 1.021 → 1.017 and 1.024 → 1.020),
 but no drift exceeds 0.017 and none crosses 1. Within this
-sandbox, a uniform, map-independent absorption of up to 30% over
-the strip-to-focus distance is a common tax on both lattices,
-not a discriminator between them. That is a statement about
-*uniform* loss only: loss tied to the lattice pattern (e.g.
+sandbox, uniform absorption did not change the rankings at the
+tested levels and configurations — and unchanged rankings do
+not by themselves make the near-parity rankings reliable. That
+is a statement about *uniform* loss only: loss tied to the lattice pattern (e.g.
 preferential absorption in the high-ε regions) is a different
 test and remains unrun, as does any loss in the whole-grid mode.
 
@@ -395,24 +401,31 @@ test and remains unrun, as does any loss in the whole-grid mode.
   map's back-crossing is larger, not smaller); the soft source
   also does 16–18% more work in the aperiodic case. Under a
   prescribed drive the inward-energy ratio falls from 1.43–1.48
-  to 1.17–1.20 — about 40% of the excess persists, consistent
-  with a lattice-coupling contribution, and about 60% was
-  replay-dependent. The control-volume balance does not close
-  (residuals +4% to +25% of source work, worse for the periodic
-  map), so the balance supports no stronger statement than that.
+  to 1.17–1.20 — as a description of the measurements, the hard
+  drive retains about 40% of the measured excess above parity.
+  The inward-energy advantage shrank under prescribed drive but
+  did not disappear, consistent with a coupling contribution.
+  The energy balance did not close, so we do not assign
+  fractions to lattice coupling and replay. The control-volume
+  residuals (+4% to +25% of source work, worse for the periodic
+  map) are why no stronger statement is supported.
 - **Sensitivity (Thread B):** the primary wide-width
   matched-energy lead (0.6–2.4% at the standard face, 200×200)
   is **not resolved**. One cell of face movement flips or
   quadruples it; grid refinement flips the width-70 sign and
   halves the width-80 lead, moving the observed crossover from
-  between widths 60–70 to between 70–80. The crossover remains
-  what Linear called it: observed, not robust.
+  between widths 60–70 to between 70–80. The wide-width lead
+  and the crossover location are unresolved observations tied
+  to the grid and the measurement face — not resolved claims,
+  and not a regime boundary. (Width 80 retains its sign under
+  grid refinement, but not under the shallower-face check.)
 - **Loss (Thread C):** uniform absorption calibrated to 10% and
   30% attenuation over the strip-to-focus distance attenuates
-  both maps nearly proportionally and changes no matched-energy
-  ranking anywhere in the sweep; matched ratios drift ≤0.017,
-  always toward parity. Uniform loss, at least at these levels,
-  does not discriminate between the two lattices.
+  both maps nearly proportionally: uniform absorption did not
+  change the rankings at the tested levels and configurations,
+  and matched ratios drift ≤0.017, always toward parity.
+  Unchanged rankings do not by themselves make the near-parity
+  rankings reliable.
 - **Still unproven / unchanged caveats:** the strip remains an
   idealized Ez-only source (soft, or in Thread A an ideal
   overwrite drive) with an implicit power supply, no one-way
