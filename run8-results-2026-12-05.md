@@ -60,7 +60,9 @@ cases.
   The standard-face re-runs check the identity: the analytic
   and re-run matched ratios agree at the standard face in all
   24 configurations (largest difference 4.4×10⁻¹⁶ — the
-  identity is algebraic, not fitted).
+  identity is algebraic, not fitted). That agreement
+  validates the normalization calculation in the cases
+  checked; it does not validate the choice of face.
 - Fill fractions (total inclusion area): aperiodic 0.2441
   (200), 0.2444 (300), 0.2445 (400), periodic matched on each
   grid — the same steady areas as Run 7.
@@ -164,12 +166,17 @@ Matched focal ratio (matched inward Poynting energy A/P):
 
 **Delivery: there is no delivery crossover anywhere in the
 bracket.** All 72 delivery ratios (4 widths × 3 grids ×
-3 faces × 2 edges) are above 1 — range 1.2084–1.6422. The
-aperiodic map delivers more inward energy than the periodic
-map at every tested width, on every grid, at every face, on
-both edges. (These are the verified delivery measurements of
-Runs 5–6, here extended across the bracket; they are not
-converged estimates.)
+3 faces × 2 edges) are above 1 — range 1.2084–1.6422,
+smallest observed ratio 1.208. The aperiodic map delivers
+more inward energy than the periodic map at every tested
+width, on every grid, at every face, on both edges. The
+delivery **ranking** is thereby strengthened across the
+tested grids, faces, widths and edges. The delivery
+**magnitude** is not established as converged, and the
+coupling interpretation is not strengthened. (These are
+the verified delivery measurements of Runs 5–6, here
+extended across the bracket; they are not converged
+estimates.)
 
 **Focal: the ordering flips with the measurement face at
 every width.** The face structure is systematic, not noisy:
@@ -203,25 +210,28 @@ variation on all grids and faces. Instead, at every width in
 the bracket the two neighbour faces disagree about the
 ordering on every grid: the ordering is not resolved at any
 single width once the face is allowed to move one coarse
-cell. The reported result is therefore a **crossover
-interval equal to the entire tested bracket, widths 60–90**:
-within it, the matched-energy focal ordering is unresolved.
-The interval does **not** narrow with refinement — the
-standard-face crossover location moves non-monotonically
-(between 60–70 at 200, between 70–80 at 300, below the
-bracket at 400), so refinement does not localize it; at the
-finest grid the apparent crossover has left the bracket
+cell. The reported result is therefore: **no
+face-independent crossover was resolved over widths 60–90.**
+Throughout the bracket, the shallower face favors the
+periodic map and the deeper face favors the aperiodic map,
+while the standard-face crossing does not hold its location
+under refinement — it moves non-monotonically (between
+60–70 at 200, between 70–80 at 300, below the bracket at
+400), so refinement does not localize it; at the finest grid
+the apparent standard-face crossing has left the bracket
 entirely. What the bracket establishes is that, at these
 resolutions, the wide-width focal ordering is a joint
 function of width, grid and face — not a width threshold.
 
 **Delivery and focal ratios do not cross at the same
 widths.** The delivery ratio never crosses in the bracket
-(it is one-sided, aperiodic ahead everywhere), while the
-focal ratio's sign changes are per-unit-energy effects that
-appear only after that one-sided delivery advantage is
-divided out by the matching rule. There is no width at which
-the two ratios cross together.
+(it is one-sided, aperiodic ahead everywhere). The focal
+ordering reverses after matching total inward Poynting
+energy, even though the delivery ordering does not. The
+matching removes the difference in total inward energy; it
+does not remove differences in the energy's spatial or
+temporal distribution. There is no width at which the two
+ratios cross together.
 
 ## Honest conclusion — Run 8
 
@@ -233,16 +243,20 @@ the two ratios cross together.
   physical faces give opposite orderings everywhere, and the
   standard-face crossover moves non-monotonically with the
   grid (60–70 at 200, 70–80 at 300, below 60 at 400). The
-  correct report is a crossover interval spanning the whole
-  bracket — widths 60–90 — not a crossover width. This
+  correct report is that no face-independent crossover was
+  resolved over widths 60–90 — not a crossover width. This
   confirms, with the bracket Linear prescribed, the Run 4–5
   position: the wide-width lead and crossover location remain
   withdrawn as resolved claims.
 - **Delivery remains one-sided in the aperiodic map's
   favour** across the whole bracket (ratios 1.21–1.64, all
   grids, faces and edges) — a verified measurement for the
-  tested setups, with interpretation still capped at
-  "consistent with a coupling contribution."
+  tested setups. The delivery ranking is strengthened
+  across the tested grids, faces, widths and edges; the
+  magnitude is not established as converged, the coupling
+  interpretation is not strengthened, and interpretation
+  stays capped at "consistent with a coupling
+  contribution."
 - **Unchanged caveats:** the narrow-width periodic lead
   (width 40 robust; width 50 carried as a band) is untouched
   by this run; the strip remains an idealized Ez-only source;
