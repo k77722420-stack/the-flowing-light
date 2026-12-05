@@ -136,8 +136,9 @@ discrete update — time-centered face fluxes through all faces,
 stored energy as the leapfrog functional U (cross-term
 included), source work as the exact ΔU of the injection — the
 residual is at the 10⁻¹⁵ level, i.e. machine precision, in the
-reference case and in all four map audits. Nothing still leaks;
-there is no unidentified term left to find. Run 5's +4% to +25%
+reference case and in all four map audits. The discrete
+balance closes to roundoff over the measured interval; there
+is no unidentified term left to find. Run 5's +4% to +25%
 residuals were bookkeeping error, in full: the old source-work
 definition alone understates the energy the injection adds to
 the discrete functional by roughly a factor of 1.6–1.9 (discrete
@@ -147,13 +148,15 @@ for the rest.
 
 Two consequences, stated carefully:
 
-- The delivery numbers of Runs 4–5 are **no longer provisional
-  on accounting grounds**. The fluxes they rest on are the
-  solver's own; the bookkeeping can now certify a balance to
-  machine precision. (This does not touch the other reason the
-  delivery claim stays narrowed: the hard-drive comparison is a
-  description of measurements, and per Linear's Run 5 ruling no
-  fractions are assigned to lattice coupling and replay.)
+- The delivery numbers of Runs 4–5 are **verified measurements
+  for the tested setups** — not converged estimates — and are
+  no longer provisional on accounting grounds. The fluxes they
+  rest on are the solver's own; the bookkeeping can now certify
+  a balance to machine precision. The closed balance verifies
+  the accounting, not the mechanism: the interpretation stays
+  capped at "consistent with a coupling contribution," and per
+  Linear's Run 5 ruling no fractions are assigned to lattice
+  coupling and replay.
 - A side observation the audit makes visible: of the energy
   the strip injects into the slab, a substantial part leaves
   through the strip-side face toward the border (1.45 of 4.05
@@ -191,14 +194,14 @@ is the standard face.**
 |---|---|---|---|---|---|---|
 | 70 | right | 270 (1 deeper) | +10.1708 | 0.9041 | 0.6399 | 1.0672 |
 | 70 | right | **271 (matched = standard)** | +10.2548 | 0.5035 | 0.3279 | **0.9822** |
-| 70 | right | 272 (outer face) | +10.3389 | −0.5304 | −0.3392 | (0.9644) |
-| 70 | left | 26 (outer face) | −10.3389 | −0.5222 | −0.3393 | (0.9650) |
+| 70 | right | 272 (outer face — diagnostic) | +10.3389 | −0.5304 | −0.3392 | — |
+| 70 | left | 26 (outer face — diagnostic) | −10.3389 | −0.5222 | −0.3393 | — |
 | 70 | left | **27 (matched = standard)** | −10.2548 | 0.5445 | 0.3660 | **0.9982** |
 | 70 | left | 28 (1 deeper) | −10.1708 | 0.9552 | 0.6890 | 1.0714 |
 | 80 | right | 270 (1 deeper) | +10.1708 | 0.9818 | 0.7214 | 1.0765 |
 | 80 | right | **271 (matched = standard)** | +10.2548 | 0.5427 | 0.3718 | **1.0037** |
-| 80 | right | 272 (outer face) | +10.3389 | −0.5684 | −0.3821 | (0.9847) |
-| 80 | left | 26 (outer face) | −10.3389 | −0.5592 | −0.3824 | (0.9869) |
+| 80 | right | 272 (outer face — diagnostic) | +10.3389 | −0.5684 | −0.3821 | — |
+| 80 | left | 26 (outer face — diagnostic) | −10.3389 | −0.5592 | −0.3824 | — |
 | 80 | left | **27 (matched = standard)** | −10.2548 | 0.5871 | 0.4126 | **1.0142** |
 | 80 | left | 28 (1 deeper) | −10.1708 | 1.0368 | 0.7742 | 1.0776 |
 
@@ -206,22 +209,23 @@ Notes on the table:
 
 - At the physically matched face the ratios reproduce Run 5's
   refinement numbers exactly (0.9822 / 0.9982 at width 70;
-  1.0037 / 1.0142 at width 80). **Physical matching does not
-  change the wide-width comparison**: Run 5's refinement result
-  was not a face-placement artifact. The shift between 200×200
-  and 300×300 at the matched location is a resolution effect.
+  1.0037 / 1.0142 at width 80). **Matching the face did not
+  change the reported refinement shift**: Run 5's refinement
+  result was not a face-placement artifact. The shift between
+  200×200 and 300×300 at the matched location is a resolution
+  effect.
 - The stored energy between the extreme faces at the end of
   the replay is negligible (≤ 0.0002 in all eight runs, vs
   inward energies of 0.33–1.04): the face-to-face differences
   in integrated inward flux are transit effects — the faces
   sample the same wave at different depths — not end-state
   storage hiding between the faces.
-- The outer-face rows are reported for completeness and are
-  bracketed: at the face just outside the strip the net flux
-  is *outward* (negative "inward" values — the replay radiates
-  toward the border sponge), so an inward-energy match there
-  is not a meaningful normalization and those ratios should not
-  be read as comparisons.
+- The outer-face rows are diagnostics only: their signed
+  fluxes are kept in the table, but no matched ratio is
+  computed at them. At the face just outside the strip the net
+  flux is *outward* (negative "inward" values — the replay
+  radiates toward the border sponge), so an inward-energy
+  match there is not a meaningful normalization.
 - Face placement remains as sensitive at 300×300 as at 200×200:
   one face deeper raises the ratio to 1.067–1.078 at both
   widths. Nothing in this addendum rescues the wide-width lead
@@ -391,24 +395,27 @@ effect is larger than uniform loss's.
 
 ## Honest conclusion — Run 6
 
-- **Accounting (Thread A):** the control-volume balance now
-  closes to machine precision — residuals at the 10⁻¹⁵ level
-  in the reference case and in all four map audits, against
-  Run 5's +3.84% to +25.19% under the old conventions,
-  recomputed in the same runs. The leak was the bookkeeping:
-  a source-work definition that is not the injection's ΔU, a
-  same-index stored energy missing the staggering cross-term,
-  and face fluxes without time-centering. All three are fixed
-  by deriving every term from the discrete update. The
-  delivery measurements of Runs 4–5 stand as measured; the
-  narrowed wording around them (Linear's Run 5 rulings) is
-  unchanged and is now the only qualification on them.
+- **Accounting (Thread A):** the discrete balance closes to
+  roundoff over the measured interval — residuals at the
+  10⁻¹⁵ level in the reference case and in all four map
+  audits, against Run 5's +3.84% to +25.19% under the old
+  conventions, recomputed in the same runs. The error was the
+  bookkeeping: a source-work definition that is not the
+  injection's ΔU, a same-index stored energy missing the
+  staggering cross-term, and face fluxes without
+  time-centering. All three are fixed by deriving every term
+  from the discrete update. The delivery measurements of
+  Runs 4–5 stand as verified measurements for the tested
+  setups, not converged estimates; the narrowed wording
+  around them (Linear's Run 5 rulings, interpretation capped
+  at "consistent with a coupling contribution") is unchanged
+  and is now the only qualification on them.
 - **Face addendum:** the physically matched 300×300 face is
   the standard face (within 0.3 of a cell), and the comparison
   at that face reproduces Run 5's refinement numbers exactly.
-  Physical matching changes nothing; the wide-width lead and
-  the crossover location remain unresolved observations tied
-  to grid and face.
+  Matching the face did not change the reported refinement
+  shift; the wide-width lead and the crossover location
+  remain unresolved observations tied to grid and face.
 - **Inclusion-only loss (Thread C):** with one shared
   coefficient calibrated in the high-ε material (g = 0.000522
   → 10.01%, g = 0.001771 → 30.09% attenuation), the maps
