@@ -1,4 +1,4 @@
-# AWR-PCO Run 3 — Two Edges, Equal Energy, Width Sweep (Dec 5, 2026)
+# AWR-PCO Run 3 — Two Edges, Equal Drive, Width Sweep (Dec 5, 2026)
 
 Code: `awr_pco_run3.py`. Numerics identical to Run 2 (the solver code is
 copied verbatim from `awr_pco_run2.py`; before any new test ran, a
@@ -33,8 +33,8 @@ adds a second aperture location, and sweeps the aperture width.
     the strip over the whole forward pass — what the strip actually
     captured. (An honest proxy: it is the recorded signal energy on the
     strip, not a Poynting-flux integral through it.)
-  - *Inward replay energy*: the sum of the squared Ez increments
-    actually injected during the replay pass.
+  - *Squared replay drive norm* (called “inward replay energy” in the original Run 3 run): the sum of the squared Ez increments
+    actually injected during the replay pass. Per Linear's Run 3 review this quantity is a squared drive norm — not source work and not directional energy flux — so Run 3's replay comparison is described as focal dwell per squared replay drive. (Terminology follows Linear's Run 3 review.)
   - *Focal dwell*: the true field energy (eps_r*Ez² + Hx² + Hy²) inside
     the radius-5 focal disk, summed over a **fixed, full 40-step
     window** centered on the expected arrival step. Time reversal
@@ -46,15 +46,15 @@ adds a second aperture location, and sweeps the aperture width.
     the nominal 40-step window held only 24–26 samples). Reported as
     the raw focal sum, and as the **normalized focal dwell index** =
     (window sum / 40) / pre-reversal total true energy — a
-    dimensionless mean. The same window mean divided by inward replay
-    energy instead is reported as the per-unit-replay index.
+    dimensionless mean. The same window mean divided by the squared replay drive norm
+    energy instead is reported as the per-squared-drive index.
 - **Two replay conditions.** *Raw:* the recording is replayed as
   recorded (Run 2's end-to-end test; mixes coupling and refocusing).
-  *Equal-energy:* each map's recording is rescaled so both maps inject
-  the **same** inward replay energy — the smaller of the two maps' raw
-  inward energies for that case and edge. Whatever difference remains
-  under equal-energy replay is refocusing per unit of replay energy,
-  with coupling removed.
+  *Equal-drive:* each map's recording is rescaled so both maps inject
+  the **same** squared replay drive norm — the smaller of the two maps' raw
+  drive norms for that case and edge. Whatever difference remains
+  under equal-drive replay is refocusing per squared replay drive,
+  with coupling removed. (In this linear solver the rescaling is a consistency check, not independent evidence — see the note at the end. A physical, flux-based matched-energy comparison is Run 4's job.)
 - **Width sweep.** Primary case only, both maps, both edges, raw
   replay: strip widths 40 and 120 alongside the width-80 main matrix.
 
@@ -122,22 +122,22 @@ the primary case it is mostly refocusing.**
 - **Primary case: both channels favor the aperiodic map, refocusing
   more than coupling — on both edges.** At width 80 the aperiodic
   strip captures slightly more signal (recorded energy ratios 1.06
-  right, 1.05 left), but its refocusing per unit of replay energy is
-  much stronger (per-unit index ratios 1.42 right, 1.40 left; the
-  equal-energy focal sums give the same 1.42). The lead appears at
+  right, 1.05 left), but its refocusing per squared replay drive is
+  much stronger (per-squared-drive index ratios 1.42 right, 1.40 left; the
+  equal-drive focal sums give the same 1.42). The lead appears at
   near-identical size on the opposite edge, so in this case the
   ranking does **not** follow aperture placement.
 - **Shifted-loss case: the periodic win is real on both channels.**
   At the right (near) edge the periodic map captures 22% more strip
-  energy *and* refocuses better per unit energy (0.5815 vs 0.5078);
-  equal-energy replay narrows but does not remove its lead (focal sums
+  energy *and* refocuses better per squared replay drive (0.5815 vs 0.5078);
+  equal-drive replay narrows but does not remove its lead (focal sums
   32.52 vs 28.40). Run 2's one contrary configuration was not a
   normalization artifact. At the far (left) edge both maps capture
   little (the source sits close to the right edge) and the two are at
   near parity on both channels (ratios 1.02 and 1.02).
 - **Denominator-flip case, right edge: neither channel separates the
   maps.** Coupling is a dead heat (0.4608 vs 0.4687) and refocusing
-  per unit energy is a dead heat (0.2226 vs 0.2219). The periodic map
+  per squared replay drive is a dead heat (0.2226 vs 0.2219). The periodic map
   wins the raw focal sum (4.1592 vs 4.1027); the aperiodic map wins
   the pre-reversal-normalized index (0.0399 vs 0.0364) only because
   its forward pass stored less total energy (2.571 vs 2.859). Run 2's
@@ -148,29 +148,27 @@ the primary case it is mostly refocusing.**
   1.12).
 - **The ranking follows aperture width.** At width 40 the result
   reverses completely: the periodic map captures ~1.8× more strip
-  energy than the aperiodic map *and* refocuses better per unit
-  energy (0.4300 vs 0.2777), on both edges. At width 120 the aperiodic
+  energy than the aperiodic map *and* refocuses better per squared replay
+  drive (0.4300 vs 0.2777), on both edges. At width 120 the aperiodic
   lead persists (refocusing ratios 1.28 right, 1.27 left). So the
   Run 2 aperture lead is a property of apertures 80 cells and wider
   in this sandbox; a narrow aperture favors the periodic lattice on
   every measure taken here.
-- **A note on the equal-energy test itself:** this solver is linear,
-  so the per-unit-replay index is necessarily unchanged by rescaling
-  the replay — raw and equal-energy conditions agree on it exactly,
-  as they must. The equal-energy runs earn their keep differently:
-  they confirm that the raw focal-sum rankings at matched injected
-  energy match the per-unit rankings, i.e. no scale effect is hiding
+- **A note on the equal-drive test itself:** this solver is linear,
+  so the per-squared-drive index is necessarily unchanged by rescaling
+  the replay — raw and equal-drive conditions agree on it exactly,
+  as they must. The equal-drive runs earn their keep differently:
+  they confirm that the raw focal-sum rankings at matched drive norm
+  match the per-squared-drive rankings, i.e. no scale effect is hiding
   inside the raw comparison.
 - **What remains unproven:** the strip is still an idealized Ez-only
   soft source replayed from zero fields, with no one-way emission and
   no power budget; "incident" energy is the recorded Ez² on the strip,
   not a measured Poynting flux; three cases and three widths in a 2D,
-  lossless, single-band sandbox. The honest summary of Runs 2–3: at
-  moderate-to-wide apertures the aperiodic geometry refocuses better
-  per unit of replay energy in two of three cases and couples
-  slightly more signal to the strip; the periodic geometry wins
-  outright in the third case and at narrow apertures. That is a
-  narrower, more defensible claim than Run 1's — and it is the one
-  the data supports.
+  lossless, single-band sandbox.
+
+**Summary (Linear's exact wording, from his Run 3 review):**
+
+In the primary configuration, the aperiodic map produced more focal dwell per squared replay drive at widths 80 and 120 on both tested edges; the periodic map led at width 40 on both. At width 80, the aperiodic map also led modestly on the left edge of the denominator-flip case, while the right edge was near parity. In the shifted case, the periodic map led on the near edge and the far edge was near parity.
 
 Total compute time: 10 s.
