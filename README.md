@@ -14,9 +14,11 @@ Read this before the claims:
 
 - **This is a working 2D sandbox, not a proven device.** It demonstrates wave behavior in a simplified numerical model.
 - **The simulation performs whole-grid time reversal, not a local phase-conjugate mirror.** At the reversal step the code flips the sign of the magnetic field everywhere at once (H → −H), inverting the Poynting vector so the scattered wavefront retraces its path to the source. The architecture's Layer 3 describes a *local* phase-conjugate mirror at a boundary (four-wave mixing in a nonlinear medium) — same family of physics, different device. The story and the code do not fully match yet.
-- **The control result is suggestive, not proof.** It is one configuration, one source position, one pulse. The aperiodic map returned the highest peak reconverged energy at the source, but the three maps also stored different amounts of energy before reversal, so the comparison does not by itself prove a general aperiodic advantage.
+- **Run 1's control result is one configuration — and Run 2 showed it does not generalize.** Run 1 was one source position, one pulse, scored by a single-point peak, and the three maps also stored different amounts of energy before reversal. Run 2 (below) retested the claim across source positions and lattice alignments with a stricter energy metric: the whole-grid aperiodic lead does not hold in general. Run 1's lead was a property of its single source position.
+- **A narrower lead survives in the device-relevant mode.** Run 2's local aperture test — a time-reversal mirror on one boundary strip, the closest this sandbox gets to the architecture's Layer 3 — favors the aperiodic map in 5 of 6 configurations, and the lead is stable under grid refinement and damping changes. Absolute recovery through one edge is far lower than whole-grid reversal for both maps.
+- **Status: promising, not proven.** Still a 2D sandbox: one aperture width, an idealized soft-source mirror, one contrary configuration in the aperture results. Nothing here is a device claim.
 
-## Control test results (December 5, 2026)
+## Run 1 — control test results (December 5, 2026)
 
 Identical simulation (`awr_pco_sim.py`: 200×200 FDTD TMz grid, 420 steps, H-field sign flip at step 210, same source, same damping border). Only the permittivity map changed between runs. The periodic map was constructed with the same ε contrast (1.0 / 1.35) and a threshold chosen so its high-ε fill fraction matches the aperiodic map exactly (0.2441 both). Script: `awr_pco_controls.py`. Full record: `control-results-2026-12-05.md`.
 
@@ -27,6 +29,19 @@ Identical simulation (`awr_pco_sim.py`: 200×200 FDTD TMz grid, 420 steps, H-fie
 | Empty (ε = 1.0) | 1.2356 | 0.115691 |
 
 The aperiodic run reproduces the verified baseline exactly (0.553545). **Baseline run** (`awr_pco_sim.py`, aperiodic map): total field energy just before reversal **3.1014**; peak reconverged Ez² at the source after reversal **0.553545**. The aperiodic run was also rendered as a heatmap animation (`awr-pco-heatmap.mp4`); `reconvergence-check.png` is a still frame from near the reconvergence peak, showing the field collapsed back onto the source point.
+
+## Run 2 — Linear's test round (December 5, 2026)
+
+Run 2 was designed from an independent review of Run 1 — see [Linear's review](linear-review-2026-12-05.md) — and executed the same day. Script: `awr_pco_run2.py`. Full record: [run2-results-2026-12-05.md](run2-results-2026-12-05.md).
+
+Run 2 compares three reversal modes — no reversal, whole-grid reversal, and local aperture reversal (a time-reversal mirror on one boundary strip, which only ever sees the field that reaches it — the device-relevant test) — across 3 source positions × 2 lattice alignments, aperiodic vs. the same fill-matched periodic map. The metric is true energy (ε·Ez² + H²): the energy returned into a focal disk of radius 5 cells around the source, integrated over a 40-step window, divided by the total true energy just before reversal.
+
+- **Whole-grid mode: the Run 1 lead does not generalize.** Aperiodic/periodic efficiency ratios run 0.92–1.01, and the aperiodic map wins only 1 of 6 configurations. Run 1's lead was a property of its single source position, not of aperiodic lattices in general.
+- **Aperture mode: an aperiodic lead appears.** The aperiodic map wins 5 of 6 configurations, with efficiency ratios of 1.10–1.99. The lead is stable under grid refinement to 300×300 (ratio 1.505) and under halved (1.515) and doubled (1.630) boundary damping. One configuration goes the other way: source (140,80) with the shifted lattice, ratio 0.73.
+- **Absolute recovery through one edge is far lower.** In aperture mode both maps return much less energy than in whole-grid mode — most of the wave never reaches the strip. The aperture result is about the aperiodic-vs-periodic ranking, not about high absolute recovery.
+- **The no-reversal control returned ≈ 0**, confirming the refocus is caused by the reversal, not by the lattice alone.
+
+Status: promising, not proven — 2D, one aperture width, idealized soft-source mirror.
 
 ## How to run
 
