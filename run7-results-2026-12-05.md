@@ -255,11 +255,12 @@ the focal paired changes (L2, all faces, grids, edges):
 | flip w60, right | **−0.009 ± 0.001** | +0.010 ± 0.003 | −0.011 ± 0.001 | −0.002 ± 0.002 |
 | flip w60, left | **−0.070 ± 0.007** | −0.018 ± 0.003 | −0.051 ± 0.006 | +0.002 ± 0.002 |
 
-(The ± is the observed spread across faces, grids and edges —
-the measured sensitivity of the change itself — not a fitted
-error bar. L1 changes are consistently ≈ 0.29× the L2 changes
-for inclusion loss: the response is dose-proportional over the
-tested range.)
+(Every ± in this table is an observed spread across faces,
+grids and edges — the measured sensitivity of the change
+itself — not a confidence interval and not a convergence
+bound. L1 changes are consistently ≈ 0.29× the L2 changes
+for inclusion loss: the response is roughly proportional
+over the two tested levels.)
 
 - **Inclusion paired change: sign-stable and roughly
   magnitude-stable everywhere.** It keeps its sign in all
@@ -277,8 +278,9 @@ tested range.)
 - **Uniform paired change: resolved where it is nonzero, and
   consistent with zero at width 80.** It is sign-stable at
   primary w40 (+0.009), flip right (+0.010) and flip left
-  (−0.018) at L2. At primary w80 it is 0.000 ± 0.006 with the
-  sign flipping between faces — no resolved uniform-loss
+  (−0.018) at L2. At primary w80 it is 0.000 ± 0.006 (observed
+  spread) with the sign flipping between faces — no resolved
+  uniform-loss
   effect on the focal ratio there. Its delivery changes are
   ≤ 0.006 everywhere except the w80 shallower face (−0.010).
 - **Inclusion vs uniform, under the matching rule:** the
@@ -296,8 +298,9 @@ tested range.)
   flip left); at primary w80 both delivery changes are
   consistent with zero — inclusion loss at width 80 moves the
   focal ratio (+0.029) without measurably moving delivery,
-  i.e. the effect there is in the refocusing, not the
-  coupling.
+  i.e. the width-80 effect is consistent with a refocusing
+  contribution; the delivery measurement does not rule out a
+  coupling change.
 - What this does **not** do: it does not revive any withdrawn
   claim. The paired changes are differences of ratios whose
   absolute values remain grid- and face-dependent (Thread B of
@@ -331,36 +334,42 @@ analytic (identity checked as in Thread A).
 
 ### Thread B — verdict
 
-**Interface check first:** the fill fraction — the effective
-geometry of the discretized pattern — is 0.2441 at 200, 0.2444
-at 300, 0.2445 at 400 for the aperiodic map, with the periodic
-map's fill matched to it on each grid by construction of its
-threshold. The drift across a 2× refinement is ≤ 0.0004 (the
-continuum fill of the pattern > 1.2 region is ≈ 0.2445).
-Interface discretization is **not** changing the effective
-geometry as the grid refines; nothing below is a
-geometry-drift artifact.
+**Interface check first:** the fill fraction — the total
+inclusion area of the discretized pattern — is 0.2441 at 200,
+0.2444 at 300, 0.2445 at 400 for the aperiodic map, with the
+periodic map's fill matched to it on each grid by construction
+of its threshold. The drift across a 2× refinement is
+≤ 0.0004 (the continuum fill of the pattern > 1.2 region is
+≈ 0.2445): the total inclusion area is stable across
+refinement. That area stability does **not** establish that
+interfaces or narrow gaps are represented the same way on
+each grid.
 
-**Width 40 — the ranking is supported; the dimensionless
-margin is stable; the absolute margin is not a converged
-quantity.** The periodic map leads at every grid, every edge,
+**Width 40 — the ranking is robust; the dimensionless
+magnitude is stable at the standard face; the absolute
+margin is resolution-scaled, not a converged quantity.** The periodic map leads at every grid, every edge,
 and every face (all 18 matched ratios lie between 0.626 and
 0.674, all < 1). At the standard face the ratio A/P runs
 0.6688 → 0.6549 → 0.6655 (right) and 0.6744 → 0.6584 →
 0.6645 (left) across 200 → 300 → 400 — non-monotone, total
 spread 0.016 — and the fractional margin (P−A)/P holds at
-0.335 ± 0.010. Face variation within a grid is ≤ 0.037.
+0.335 ± 0.010 (observed spread, here and below — not a
+confidence interval, not a convergence bound). Face
+variation within a grid is ≤ 0.037.
 Against a lead of ~0.33, the combined grid + face variation
 (~0.05 worst case) is roughly 7× smaller: Linear's standard
 for supporting the ranking — sign kept, remaining variation
 comfortably smaller than the lead — is **met** at width 40.
-The margin *magnitude* has converged only in dimensionless
-form: the ratio is stable to about ±0.008 around ≈ 0.665. The
-absolute margin in focal-sum units grows with resolution
-(3.46 → 4.51 → 5.62 on the left edge) because the focal sums
-themselves are resolution-scaled — more cells in the focal
-disk, more steps in the window — so no converged absolute
-magnitude is claimed.
+The dimensionless magnitude is stable at the standard face —
+ratio range 0.655–0.669 across the three grids — with the
+full tested range (all grids, faces and edges) 0.626–0.674.
+It is *not* claimed formally converged: the three-grid
+sequence is non-monotone, and the observed spread is not an
+error bound. The absolute margin in focal-sum units grows
+with resolution (3.46 → 4.51 → 5.62 on the left edge)
+because the focal sums themselves are resolution-scaled —
+more cells in the focal disk, more steps in the window — so
+no converged absolute magnitude is claimed.
 
 **Width 50 — the ranking is supported on sign; the margin is
 not converged, and the "comfortably smaller" clause is only
@@ -372,8 +381,9 @@ larger: the standard-face ratio spreads 0.047 across grids
 spread within a grid reaches 0.092 (300, left edge). Variation
 is then ~⅓ to ~⅗ of the lead — smaller, but not comfortably
 so. Verdict: sign supported, magnitude not converged, and
-width 50 should be quoted with its band (≈ 0.82–0.87 at the
-standard face), not as a point value.
+width 50 should be quoted with its band — 0.82–0.87 at the
+standard face, 0.777–0.898 across all tested grids, faces
+and edges — not as a point value.
 
 **A plain observation on delivery:** the raw delivery ratio
 at the standard face is grid-stable at width 40 (0.536–0.543)
@@ -400,17 +410,24 @@ above, which are the per-unit-energy comparison.
   where the two are comparable and opposite in sign. At
   primary width 80 the uniform paired change is consistent
   with zero.
-- **The narrow-width periodic lead is now convergence-tested.**
+- **The narrow-width periodic lead has a robust ranking.**
   At width 40 the ranking meets Linear's standard on three
-  systematically refined grids with the effective geometry
-  verified steady (fill drift ≤ 0.0004): the lead keeps its
-  sign everywhere and the remaining grid + face variation is
-  ~7× smaller than the lead. The converged magnitude is the
-  dimensionless one — ratio ≈ 0.665 ± 0.008, fractional margin
-  ≈ 0.335 ± 0.010 — not the resolution-scaled focal-sum
-  difference. At width 50 the sign is equally consistent but
-  the margin is not converged and its variation is a
-  substantial fraction of the smaller lead.
+  systematically refined grids with the total inclusion area
+  steady (fill drift ≤ 0.0004): the lead keeps its sign
+  everywhere and the remaining grid + face variation is
+  ~7× smaller than the lead. The dimensionless magnitude is
+  stable at the standard face — ratio range 0.655–0.669
+  there, 0.626–0.674 across all tested grids, faces and
+  edges; fractional margin ≈ 0.335 (observed spread 0.010) —
+  but it is not claimed formally converged: the three-grid
+  sequence is non-monotone, and the observed spread is not
+  an error bound. The resolution-scaled focal-sum difference
+  is not a converged magnitude. At width 50 the sign is
+  equally consistent but the margin is not converged and its
+  variation is a substantial fraction of the smaller lead;
+  width 50 is carried as a band — 0.82–0.87 at the standard
+  face, 0.777–0.898 across all tested grids, faces and
+  edges.
 - **Unchanged caveats:** the delivery ratios remain verified
   measurements for the tested setups, not converged
   estimates, with interpretation capped at "consistent with a
