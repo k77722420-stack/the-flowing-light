@@ -26,7 +26,7 @@ Identical simulation (`awr_pco_sim.py`: 200×200 FDTD TMz grid, 420 steps, H-fie
 | Periodic (fill-matched) | 2.8473 | 0.375541 |
 | Empty (ε = 1.0) | 1.2356 | 0.115691 |
 
-The aperiodic run reproduces the verified baseline exactly (0.553545). A heatmap animation of the aperiodic run is in `awr-pco-heatmap.mp4`; `reconvergence-check.png` is a still frame from near the reconvergence peak, showing the field collapsed back onto the source point.
+The aperiodic run reproduces the verified baseline exactly (0.553545). **Baseline run** (`awr_pco_sim.py`, aperiodic map): total field energy just before reversal **3.1014**; peak reconverged Ez² at the source after reversal **0.553545**. The aperiodic run was also rendered as a heatmap animation (`awr-pco-heatmap.mp4`); `reconvergence-check.png` is a still frame from near the reconvergence peak, showing the field collapsed back onto the source point.
 
 ## How to run
 
@@ -37,6 +37,50 @@ python3 awr_pco_sim.py        # baseline aperiodic simulation; prints peak recon
 python3 awr_pco_controls.py   # three-way control test (aperiodic / periodic / empty)
 python3 awr_pco_heatmap.py    # renders the heatmap animation (awr-pco-heatmap.mp4)
 ```
+
+## The Math
+
+The simulation is a 2D finite-difference time-domain (FDTD) solver for Maxwell's curl equations in TMz form. The only field components are the electric field Ez (pointing out of the plane) and the magnetic field components Hx and Hy (in the plane). In continuous form, the TMz curl equations are:
+
+- ∂Hx/∂t = −(1/μ) · ∂Ez/∂y
+- ∂Hy/∂t = (1/μ) · ∂Ez/∂x
+- ∂Ez/∂t = (1/ε) · (∂Hy/∂x − ∂Hx/∂y)
+
+*In plain words: each field is pushed around by how the other fields change across space — the magnetic field responds to slopes in the electric field, and the electric field responds to the "swirl" (curl) of the magnetic field. That mutual pushing is what makes a wave move.*
+
+With the grid spacing and time step folded into one Courant number (CFL = c·dt/dx = 0.5) and μ normalized to 1, the code runs exactly these discrete updates every step:
+
+```
+Hx[:, :-1] -= CFL * (Ez[:, 1:] - Ez[:, :-1])
+Hy[:-1, :] += CFL * (Ez[1:, :] - Ez[:-1, :])
+
+curl_H = (Hy[1:, 1:] - Hy[:-1, 1:]) - (Hx[1:, 1:] - Hx[1:, :-1])
+Ez[1:, 1:] += (CFL / eps_r[1:, 1:]) * curl_H
+```
+
+*In plain words: Hx steps down by how much Ez changes across y; Hy steps up by how much Ez changes across x; then Ez steps by the curl of H — how much more Hy grows across x than Hx grows across y — divided by the local permittivity eps_r, so the wave travels slower inside the denser material. The fields are staggered in time (H first, then E), which is the standard Yee-cell leapfrog that keeps the scheme stable.*
+
+**The aperiodic lattice.** The refractive map is built from five plane waves at 72° to each other:
+
+```
+theta_k = k * 2π / 5,   for k = 0, 1, 2, 3, 4
+pattern(x, y) = Σ_k cos( cos(theta_k) * X + sin(theta_k) * Y )
+eps_r = 1.0 + 0.35   where pattern > 1.2   (so eps_r is 1.35 there, 1.0 elsewhere)
+```
+
+*In plain words: five waves crossing at five-fold angles interfere into hills and valleys that never repeat — five-fold symmetry cannot tile a plane periodically, so the pattern is a quasicrystal-style map. Where the waves pile up above the 1.2 threshold, the material is "denser" (eps_r = 1.35) and light slows down; everywhere else it is vacuum-like (eps_r = 1.0). The periodic control map uses the same recipe with a single repeating cosine pair instead, thresholded to the same fill fraction.*
+
+**The reversal.** The direction energy flows is given by the Poynting vector:
+
+```
+S = E × H
+```
+
+At step 210 the code negates both magnetic components (H → −H, i.e. `Hx *= -1; Hy *= -1`) while leaving Ez untouched, which flips S → −S: every part of the wave instantly starts traveling back the way it came.
+
+*In plain words: flipping H is the discrete equivalent of running the film backwards. Maxwell's equations in a lossless medium are time-reversal symmetric — the equations themselves do not care which way time runs — so the reversed wave retraces its exact path through the same refractive map, unwinding the phase distortion it picked up on the way out and reconverging on the source point. This is the same principle a real phase-conjugate mirror exploits, except a physical PCM conjugates only the wave that reaches it, while this sandbox reverses the whole grid at once.*
+
+*Honest note: the reversal here is not perfect, and it is not free energy. Every step, all three fields are multiplied by a border damping profile (a sponge layer standing in for a true PML), which drains energy near the edges — and the source point's recovered peak (0.553545) is far below what a lossless, perfectly reversed system would return. Total energy only ever decreases, so the second law of thermodynamics is respected throughout.*
 
 ## Architecture layers
 
