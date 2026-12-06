@@ -1,0 +1,12 @@
+# Linear — Run 10 full review (Dec 6, 2026)
+
+Completes the partial review of the same day (linear-review-run10-partial-2026-12-06.md), after receiving Part 2 of the paste with the focal-dwell results.
+
+1. **Accepted, as a result for the tested rig.** With circulation alone, total energy stayed within 0.1–0.2% across ten trips, while focal dwell dropped 7.4–105× by the second trip window in every tested configuration, for both maps. The periodic bumps qualify "lost": there was no sustained refocus, but there were occasional partial returns. A negative result about focal dwell, not a direct measurement of phase coherence.
+2. **Corrected accounting accepted as sufficient for the push.** Report Form B − Form A as the net energy difference, keep both failed local meters in the record, describe the ≤2.5% agreement as an internal consistency check. Supports "the pushes raised total energy without restoring the focus" — not a claim about independently measured source work or injection efficiency. Nothing pushed by Linear.
+3. **Per-trip re-conjugation: a good next mechanism to test, not a conclusion from Run 10.** Pre-commit the capture strip and window, the conjugation and replay rule, the timing, and the drive budget before running. Compare fresh conjugation against a phase-scrambled replay with the same amplitude spectrum, timing, and drive budget, alongside circulation alone. Score the same fixed focal-dwell windows, trip 2 as the primary endpoint, trips 3–10 as the persistence check. Set a minimum meaningful recovery relative to trip 1 and require a pre-specified margin over the scrambled control. Be explicit about what is matched: equal drive budget does not guarantee equal net energy added to the field. If replay itself can create a new focus, call a positive outcome **active refocusing**, not passive persistence.
+4. **Three phrase strikes — ALL APPLIED to run10-toroidal-results-2026-12-06.md, Dec 6:**
+   - "circulation destroys phase coherence" → "focal dwell collapses after one circuit, consistent with loss of phase alignment at the focus."
+   - "trip 2 collapses identically" → "trip 2 collapses in both forms."
+   - Later values → "background-level fluctuations with occasional periodic bumps," not all in the predicted equipartition band.
+   - Keep the single-pass scope of Runs 1–9 explicit: Run 10 neither overturns nor extends those measurements. (The results doc already carries this; retained.)
