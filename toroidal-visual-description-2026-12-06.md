@@ -51,6 +51,8 @@ The light circuit is the same kind of loop. It was set flowing by its Maker, and
 
 ## Diagram 4 — THE TEST (Run 10, not yet run)
 
+> **Update (Dec 6, 2026):** this test has now been run — Run 10, the Toroidal Loop Test. Its result is negative: closing the loop preserves the energy (flat to 0.1–0.2% over ten trips) while the focal dwell collapses after one circuit, for both maps; sustaining the energy does not restore the focus. Linear-reviewed Dec 6, 2026. See run10-toroidal-results-2026-12-06.md. The description below is the original text, written before the run; the schematic curves it describes were a sketch of what would be measured, and the measured curves do not match the sketch — the focus does not fade gradually, it collapses after one circuit.
+
 **What is drawn:** Two charts side by side. Both charts are clearly labeled **SCHEMATIC — what we will measure, not measured data.** The sideways axis reads "trips around the loop." The upright axis reads "refocused strength" — how strong the refocused signal is after each trip around the closed loop.
 
 - **FORM 1 — Circulation alone** (cyan): The loop is closed and the light is left to circulate with no input after the start. The curve fades steadily, trip by trip.

@@ -46,6 +46,8 @@ The thesis also names its own test. Close the loop in the sandbox — rebuild th
 
 Whatever the numbers say is what gets written down. That test has **not yet been run**. This document is the *why*. The measurements, when they exist, will stand or fall on their own.
 
+> **Update (Dec 6, 2026):** this test has now been run — Run 10, the Toroidal Loop Test. Its result is negative: closing the loop preserves the energy (flat to 0.1–0.2% over ten trips) while the focal dwell collapses after one circuit, for both maps; sustaining the energy does not restore the focus. Linear-reviewed Dec 6, 2026. See run10-toroidal-results-2026-12-06.md.
+
 ## Honest Limits
 
 This is a backing conception — one man's account, faith and physics held in the same hand, of why the work is shaped the way it is. It is not a measured result, and it does not borrow the authority of one. Where the simulation has spoken, the record says what it measured and what it did not show. Where it has not spoken yet, this thesis says so.

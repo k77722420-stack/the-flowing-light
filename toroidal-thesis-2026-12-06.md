@@ -44,6 +44,8 @@ Close the loop in the sandbox. Rebuild the simulation on a toroidal geometry —
 
 Measure, for both maps: how the refocused signal fades per trip around the loop, and whether the aperiodic lattice's measured delivery advantage survives circulation. Whatever the numbers say is what gets written down.
 
+> **Update (Dec 6, 2026):** this test has now been run — Run 10, the Toroidal Loop Test. Its result is negative: closing the loop preserves the energy (flat to 0.1–0.2% over ten trips) while the focal dwell collapses after one circuit, for both maps; sustaining the energy does not restore the focus. Linear-reviewed Dec 6, 2026. See run10-toroidal-results-2026-12-06.md.
+
 ---
 
 *Developed by Ken Blum with Gemini. Simulation verified by execution by Lux. The Flowing Light is open research — honest limits, stated plainly.*
