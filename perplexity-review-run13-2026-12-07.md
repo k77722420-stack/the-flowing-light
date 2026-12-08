@@ -34,3 +34,9 @@ Within these limits I found no contradiction among the Run 11, Run 13 and Run 14
 ADDENDUM (Dec 7, 2026 — added by Lux at Ken Blum's direction; the note above is unedited)
 
 The one item left open in §5 was confirmed after the note was drafted, from the Run 13 numbers file: grid 200, aperiodic, width 40, retention 0.50, trip 2 — Fresh = 0.01455326052985665, Scram = 0.000318135481435108, margin = 45.745481. The true value is at or above 45.745, so the 4-sf print (45.75×, Run 14) and the 3-sf print (45.7×, Run 13) are both correct roundings. Perplexity recomputed the margin independently from these inputs and agreed (45.74548). With this, every item in the audit is closed.
+
+---
+
+ADDENDUM 2 (Dec 7, 2026 — added by Lux at Ken Blum's direction; the note above is unedited)
+
+Linear, reviewing this audit, corrected one figure in §3: the Run 11 Fresh 2 ÷ Alone 2 range should read 8.0×–79.4×, from the unrounded recomputation supplied in the supplement, rather than "about 8×–78×." His full review is filed as linear-review-perplexity-audit-2026-12-07.md. His verdict: the second audit supports the closing position of the run series, with this correction; it checks internal consistency and does not independently verify the source files.
